@@ -4,7 +4,35 @@ use crossterm::event::{self, Event, KeyCode, KeyModifiers};
 use crossterm::terminal::{disable_raw_mode, enable_raw_mode, size};
 use crossterm::{cursor::MoveTo, queue, terminal::{Clear, ClearType}};
 
-use std::string;
+pub struct GapBuffer<T> {
+    buf: Vec<T>,
+    gap_start: usize,
+    gap_end: usize
+}
+
+impl<T:Default + Clone> GapBuffer<T> {
+    //create GapBuffer with specified gap capacity/size
+    pub fn new(capacity: usize) -> Self {
+        let cap = capacity.max(1); // so cap = capacity OR 1 if its negative
+        Self {
+            buf: vec![T::default(); cap],
+            gap_start: 0,
+            gap_end: cap,
+        }
+    }
+
+    //func for returning number of active elements not including gap
+    pub fn len(&self) -> usize {
+        self.buf.len() - (self.gap_end - self.gap_start)
+    }
+
+    // TO-DO insert function
+
+    // TO-DO backspace function (maybe delete func too?)
+
+    // TO-DO move curson function 
+
+}
 
 fn main() -> io::Result<()> {
     // print terminal dimensions as a test
